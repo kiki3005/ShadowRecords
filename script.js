@@ -1,6 +1,9 @@
 const searchInput = document.getElementById("case-search");
-const searchMessage = document.getElementById("search-message");
-const caseCards = document.querySelectorAll("[data-case-card]");
+const searchMessage = searchInput ? searchInput.nextElementSibling : null;
+
+const cardContainer = document.querySelector("[data-case-card]")?.parentElement;
+
+const caseCards = cardContainer ? Array.from(cardContainer.children) : [];
 if (searchInput) {
   searchInput.addEventListener("input", function (event) {
     const searchText = event.target.value.toLowerCase().trim();
@@ -20,13 +23,15 @@ if (searchInput) {
     // Update the search message
     searchMessage.textContent = visibleCount + " investigation(s) found.";
   });
+
+  searchInput.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input"));
+    }
+  });
 }
 // ---------- Favourite Cases ----------
-
-const cardsContainer =
-  document.querySelector("[data-case-card]")?.parentElement;
-
-let favoriteCases = JSON.parse(localStorage.getItem("favoriteCases")) || [];
 
 function renderFavorites() {
   caseCards.forEach(function (card) {
@@ -47,8 +52,8 @@ function renderFavorites() {
   });
 }
 
-if (cardsContainer) {
-  cardsContainer.addEventListener("click", function (event) {
+if (cardContainer) {
+  cardContainer.addEventListener("click", function (event) {
     const button = event.target.closest('[data-action="favorite"]');
 
     if (!button) return;
