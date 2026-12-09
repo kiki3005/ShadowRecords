@@ -57,6 +57,7 @@ header h1 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .tagline {
@@ -70,6 +71,7 @@ nav {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px 28px;
+  font-family: Arial, Helvetica, sans-serif;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -445,6 +447,7 @@ footer {
 
 .notebook-label {
   color: #611f94;}
+  color: #611f94;}
 
 .detective-notebook summary {
   cursor: pointer;
@@ -467,4 +470,179 @@ header nav a {
 header h1 {
   font-weight: 700;
   line-height: inherit;
+}
+
+/* Theme Toggle Button */
+#theme-toggle {
+    width: auto;
+    padding: 8px 14px;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+/* Light Mode - Case Cards */
+body.light-mode .case-card {
+    background-color: #ffffff;
+    color: #241832;
+    border-color: #d8c5eb;
+}
+
+body.light-mode .case-card h3,
+body.light-mode .case-card p {
+    color: #241832;
+}
+
+body.light-mode .case-card a {
+    color: #7135a5;
+}
+
+/* Light Mode - Forms */
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    background-color: #ffffff;
+    color: #241832;
+    border-color: #c9b3df;
+}
+
+/* Light Mode - Investigation Notes */
+body.light-mode .investigation-notes {
+    color: #241832;
+}
+
+body.light-mode #notes-list {
+    color: #241832;
+}
+
+/* ---------- Light Mode Theme ---------- */
+
+body.light-mode {
+    background-image: none;
+}
+
+/* Header */
+body.light-mode header {
+    background-color: #ffffff;
+    border-color: #d8c5eb;
+}
+
+body.light-mode header h1 {
+    color: #611f94;
+}
+
+body.light-mode header .tagline {
+    color: #766b7d;
+}
+
+body.light-mode nav a {
+    color: #241832;
+}
+
+body.light-mode nav a:hover,
+body.light-mode nav a[aria-current="page"] {
+    color: #7135a5;
+}
+
+/* Headings */
+body.light-mode h2,
+body.light-mode .eyebrow,
+body.light-mode .case-number {
+    color: #7135a5;
+}
+
+/* Page Introduction */
+body.light-mode .page-intro {
+    background-color: #ffffff;
+    border-left-color: #7135a5;
+    color: #241832;
+}
+
+body.light-mode .page-intro p {
+    color: #241832;
+}
+
+/* Footer */
+body.light-mode footer {
+    background-color: #ffffff;
+    color: #766b7d;
+    border-color: #d8c5eb;
+}
+/* Light Mode - Header */
+body.light-mode header {
+    background-color: #ffffff;
+    color: #241832;
+    border-bottom-color: #d8c5eb;
+}
+
+body.light-mode header h1 {
+    color: var(--purple);
+}
+
+body.light-mode header .tagline,
+body.light-mode header nav a {
+    color: #241832;
+}
+
+body.light-mode header nav a:hover {
+    color: var(--purple);
+}
+/* Light Mode - Sections and Cards */
+
+body.light-mode .case-card,
+body.light-mode .suspect-card,
+body.light-mode .case-story,
+body.light-mode aside,
+body.light-mode .case-map,
+body.light-mode .theory-form,
+body.light-mode .page-intro {
+    background-color: #ffffff;
+    color: #241832;
+    border-color: #d8c5eb;
+}
+
+/* Card Text */
+body.light-mode .case-card h3,
+body.light-mode .case-card p,
+body.light-mode .suspect-card h4,
+body.light-mode .suspect-card p,
+body.light-mode .case-story h3,
+body.light-mode .case-story p {
+    color: #241832;
+}
+
+/* Section Headings */
+body.light-mode h2 {
+    color: #7135a5;
+}
+
+/* Case Numbers */
+body.light-mode .case-number,
+body.light-mode .eyebrow {
+    color: #7135a5;
+}
+
+/* Search and Form Fields */
+body.light-mode input:not([type="radio"]):not([type="checkbox"]),
+body.light-mode select,
+body.light-mode textarea {
+    background-color: #ffffff;
+    color: #241832;
+    border-color: #c9b3df;
+}
+
+/* Tables */
+body.light-mode table {
+    background-color: #ffffff;
+    color: #241832;
+}
+
+body.light-mode td {
+    color: #241832;
+    border-color: #d8c5eb;
+}
+/* Keep hero text visible in Light Mode */
+body.light-mode .hero h2,
+body.light-mode .hero p,
+body.light-mode .hero .eyebrow {
+    color: #f5f0e8;
 }

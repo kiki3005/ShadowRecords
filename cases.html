@@ -1,151 +1,262 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Browse the mysterious case files investigated by Shadow Records.">
-  <title>Shadow Records | Case Files</title>
-  <!-- Bootstrap CSS -->
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-rel="stylesheet">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Browse the mysterious case files investigated by Shadow Records."
+    />
+    <title>Shadow Records | Case Files</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-<!-- Custom CSS -->
-<link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header>
-    <h1>Shadow Records</h1>
-    <p class="tagline">Every clue has a story.</p>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <button id="theme-toggle" class="button" type="button">
+      ☀️ Switch to Light Mode
+    </button>
+    <header>
+      <h1>Shadow Records</h1>
+      <p class="tagline">Every clue has a story.</p>
 
-    <nav aria-label="Main navigation">
-  <a href="index.html">Home</a>
-  <a href="cases.html">Case Files</a>
-  <a href="about.html">About the Detective</a>
-  <a href="submit-theory.html">Submit Your Theory</a>
-</nav>
-  </header>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="cases.html">Case Files</a>
+        <a href="about.html">About the Detective</a>
+        <a href="submit-theory.html">Submit Your Theory</a>
+      </nav>
+    </header>
 
-  <main>
-    <section class="page-intro">
-      <p class="eyebrow">The Detective's Archive</p>
-      <h2>Case Files</h2>
-      <p>Every mystery leaves a trail. Choose a file and follow the clues.</p>
-    </section>
+    <main>
+      <section class="page-intro">
+        <p class="eyebrow">The Detective's Archive</p>
+        <h2>Case Files</h2>
+        <p>Every mystery leaves a trail. Choose a file and follow the clues.</p>
+      </section>
 
-    <section>
-      <h2>Open Cases</h2>
+      <section>
+        <h2>Open Cases</h2>
+        <div class="case-search">
+          <label for="case-search">Search Investigation Files</label>
+          <input
+            type="search"
+            id="case-search"
+            placeholder="Search for a case..."
+          />
+          <p id="search-message">Explore the open investigations.</p>
+        </div>
 
-      <div class="row g-4">
-        <article class="case-card col-12 col-md-4">
-          <p class="case-number">CASE 001 · OPEN</p>
-          <h3>The Missing Manuscript</h3>
-          <p>A rare book disappears from a locked library during a storm.</p>
-          <a href="case-details.html#manuscript-map">Examine this case</a>
-        </article>
+        <div class="row g-4">
+          <article class="case-card col-12 col-md-4" data-case-card>
+            <p class="case-number">CASE 001 · OPEN</p>
+            <h3>The Missing Manuscript</h3>
+            <p>A rare book disappears from a locked library during a storm.</p>
+            <a href="case-details.html#manuscript-map">Examine this case</a>
+            <button
+              class="button favorite-btn"
+              type="button"
+              data-action="favorite"
+            >
+              ☆ Add to Favorites
+            </button>
+          </article>
 
-        <article class="case-card col-12 col-md-4">
-          <p class="case-number">CASE 002 · OPEN</p>
-          <h3>The Midnight Painting</h3>
-          <p>A portrait changes position every night in an empty gallery.</p>
-          <a href="case-details.html#painting-map">Examine this case</a>
-        </article>
+          <article class="case-card col-12 col-md-4" data-case-card>
+            <p class="case-number">CASE 002 · OPEN</p>
+            <h3>The Midnight Painting</h3>
+            <p>A portrait changes position every night in an empty gallery.</p>
+            <a href="case-details.html#painting-map">Examine this case</a>
+            <button
+              class="button favorite-btn"
+              type="button"
+              data-action="favorite"
+            >
+              ☆ Add to Favorites
+            </button>
+          </article>
 
-        <article class="case-card col-12 col-md-4">
-          <p class="case-number">CASE 003 · OPEN</p>
-          <h3>The Vanishing Violin</h3>
-          <p>A priceless instrument goes missing just before a concert.</p>
-          <a href="case-details.html#violin-map">Examine this case</a>
-        </article>
+          <article class="case-card col-12 col-md-4" data-case-card>
+            <p class="case-number">CASE 003 · OPEN</p>
+            <h3>The Vanishing Violin</h3>
+            <p>A priceless instrument goes missing just before a concert.</p>
+            <a href="case-details.html#violin-map">Examine this case</a>
+            <button
+              class="button favorite-btn"
+              type="button"
+              data-action="favorite"
+            >
+              ☆ Add to Favorites
+            </button>
+          </article>
 
-        <article class="case-card col-12 col-md-4">
-          <p class="case-number">CASE 007 · OPEN</p>
-          <h3>The Lighthouse Signal</h3>
-          <p>A strange signal appears from an abandoned lighthouse every midnight.</p>
-          <a href="case-details.html#lighthouse-map">Examine This Case</a>
-        </article>
+          <article class="case-card col-12 col-md-4" data-case-card>
+            <p class="case-number">CASE 007 · OPEN</p>
+            <h3>The Lighthouse Signal</h3>
+            <p>
+              A strange signal appears from an abandoned lighthouse every
+              midnight.
+            </p>
+            <a href="case-details.html#lighthouse-map">Examine This Case</a>
+            <button
+              class="button favorite-btn"
+              type="button"
+              data-action="favorite"
+            >
+              ☆ Add to Favorites
+            </button>
+          </article>
 
-        <article class="case-card col-12 col-md-4">
-          <p class="case-number">CASE 008 · OPEN</p>
-          <h3>The Museum Heist</h3>
-          <p>A valuable diamond disappears while the museum is still open.</p>
-          <a href="case-details.html#museum-map">Examine This Case</a>
-        </article>
+          <article class="case-card col-12 col-md-4" data-case-card>
+            <p class="case-number">CASE 008 · OPEN</p>
+            <h3>The Museum Heist</h3>
+            <p>A valuable diamond disappears while the museum is still open.</p>
+            <a href="case-details.html#museum-map">Examine This Case</a>
+            <button
+              class="button favorite-btn"
+              type="button"
+              data-action="favorite"
+            >
+              ☆ Add to Favorites
+            </button>
+          </article>
 
-        <article class="case-card col-12 col-md-4">
-          <p class="case-number">CASE 009 · OPEN</p>
-          <h3>The Forest Footprints</h3>
-          <p>Mysterious footprints lead from a forest cabin to a hidden path.</p>
-          <a href="case-details.html#forest-map">Examine This Case</a>
-        </article>
-      </div>
-    </section>
+          <article class="case-card col-12 col-md-4" data-case-card>
+            <p class="case-number">CASE 009 · OPEN</p>
+            <h3>The Forest Footprints</h3>
+            <p>
+              Mysterious footprints lead from a forest cabin to a hidden path.
+            </p>
+            <a href="case-details.html#forest-map">Examine This Case</a>
+            <button
+              class="button favorite-btn"
+              type="button"
+              data-action="favorite"
+            >
+              ☆ Add to Favorites
+            </button>
+          </article>
+        </div>
 
-    <section>
-      <h2>Solved Cases</h2>
+        <!-- Investigation Notes -->
+        <section class="investigation-notes">
+          <h2>Detective's Notebook</h2>
+          <p>Record your observations and clues for each investigation.</p>
 
-      <div class="case-grid">
-        <article class="case-card">
-          <p class="case-number">CASE 004 · SOLVED</p>
-          <h3>The Clockmaker’s Secret</h3>
-          <p>A stopped clock revealed when the missing key was taken.</p>
-          <p><strong>Closed:</strong> October 12</p>
-        </article>
+          <form id="note-form">
+            <label for="note-case">Choose a case</label>
+            <select id="note-case" name="case" required>
+              <option value="">Select an investigation</option>
+              <option value="The Missing Manuscript">
+                The Missing Manuscript
+              </option>
+              <option value="The Midnight Painting">
+                The Midnight Painting
+              </option>
+              <option value="The Vanishing Violin">The Vanishing Violin</option>
+              <option value="The Lighthouse Signal">
+                The Lighthouse Signal
+              </option>
+              <option value="The Museum Heist">The Museum Heist</option>
+              <option value="The Forest Footprints">
+                The Forest Footprints
+              </option>
+            </select>
 
-        <article class="case-card">
-          <p class="case-number">CASE 005 · SOLVED</p>
-          <h3>The Letter in the Attic</h3>
-          <p>An old letter uncovered the truth behind a vanished family portrait.</p>
-          <p><strong>Closed:</strong> October 4</p>
-        </article>
+            <label for="note-text">Your investigation note</label>
+            <textarea
+              id="note-text"
+              name="note"
+              rows="4"
+              placeholder="Write your clues and observations..."
+              required
+            ></textarea>
 
-        <article class="case-card">
-          <p class="case-number">CASE 006 · SOLVED</p>
-          <h3>The Blue Lantern</h3>
-          <p>A reflection in the harbor water exposed a clever trick.</p>
-          <p><strong>Closed:</strong> September 27</p>
-        </article>
-      </div>
-    </section>
+            <button class="button" type="submit">Save Note</button>
 
-    <section>
-      <h2>Investigation Schedule</h2>
+            <p id="note-message"></p>
+          </form>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Case</th>
-              <th scope="col">Location</th>
-              <th scope="col">Last Update</th>
-              <th scope="col">Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>The Missing Manuscript</td>
-              <td>Bellweather Library</td>
-              <td>October 28</td>
-              <td>Open</td>
-            </tr>
-            <tr>
-              <td>The Midnight Painting</td>
-              <td>North Gallery</td>
-              <td>October 24</td>
-              <td>Open</td>
-            </tr>
-            <tr>
-              <td colspan="2">The Vanishing Violin — Concert Hall</td>
-              <td>October 19</td>
-              <td>Under review</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+          <h3>Saved Notes</h3>
+          <ul id="notes-list"></ul>
+        </section>
+      </section>
 
-  <footer>
-    <p>&copy; 2026 Shadow Records | Designed & Developed by Yara Barakat.</p>
-  </footer>
-</body>
+      <section>
+        <h2>Solved Cases</h2>
+
+        <div class="case-grid">
+          <article class="case-card">
+            <p class="case-number">CASE 004 · SOLVED</p>
+            <h3>The Clockmaker’s Secret</h3>
+            <p>A stopped clock revealed when the missing key was taken.</p>
+            <p><strong>Closed:</strong> October 12</p>
+          </article>
+
+          <article class="case-card">
+            <p class="case-number">CASE 005 · SOLVED</p>
+            <h3>The Letter in the Attic</h3>
+            <p>
+              An old letter uncovered the truth behind a vanished family
+              portrait.
+            </p>
+            <p><strong>Closed:</strong> October 4</p>
+          </article>
+
+          <article class="case-card">
+            <p class="case-number">CASE 006 · SOLVED</p>
+            <h3>The Blue Lantern</h3>
+            <p>A reflection in the harbor water exposed a clever trick.</p>
+            <p><strong>Closed:</strong> September 27</p>
+          </article>
+        </div>
+      </section>
+
+      <section>
+        <h2>Investigation Schedule</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Case</th>
+                <th scope="col">Location</th>
+                <th scope="col">Last Update</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The Missing Manuscript</td>
+                <td>Bellweather Library</td>
+                <td>October 28</td>
+                <td>Open</td>
+              </tr>
+              <tr>
+                <td>The Midnight Painting</td>
+                <td>North Gallery</td>
+                <td>October 24</td>
+                <td>Open</td>
+              </tr>
+              <tr>
+                <td colspan="2">The Vanishing Violin — Concert Hall</td>
+                <td>October 19</td>
+                <td>Under review</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Shadow Records | Designed & Developed by Yara Barakat.</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
 </html>
