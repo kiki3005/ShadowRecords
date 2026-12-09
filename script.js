@@ -1,9 +1,14 @@
 const searchInput = document.getElementById("case-search");
 const searchMessage = searchInput ? searchInput.nextElementSibling : null;
 
-const cardContainer = document.querySelector("[data-case-card]")?.parentElement;
+const allCaseCards = document.querySelectorAll("[data-case-card]");
+const cardContainer = allCaseCards[0]?.parentElement;
 
-const caseCards = Array.from(document.querySelectorAll("[data-case-card]"));
+const caseCards = cardContainer
+  ? Array.from(cardContainer.children).filter(function (card) {
+      return card.matches("[data-case-card]");
+    })
+  : Array.from(allCaseCards);
 if (searchInput) {
   searchInput.addEventListener("input", function (event) {
     const searchText = event.target.value.toLowerCase().trim();
