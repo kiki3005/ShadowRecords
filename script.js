@@ -3,7 +3,7 @@ const searchMessage = searchInput ? searchInput.nextElementSibling : null;
 
 const cardContainer = document.querySelector("[data-case-card]")?.parentElement;
 
-const caseCards = cardContainer ? Array.from(cardContainer.children) : [];
+const caseCards = Array.from(document.querySelectorAll("[data-case-card]"));
 if (searchInput) {
   searchInput.addEventListener("input", function (event) {
     const searchText = event.target.value.toLowerCase().trim();
@@ -95,6 +95,12 @@ function renderNotes() {
   if (!noteTemplate) return;
 
   notesList.textContent = "";
+  if (investigationNotes.length === 0) {
+    const emptyMessage = document.createElement("li");
+    emptyMessage.textContent = "No notes saved yet.";
+    notesList.append(emptyMessage);
+    return;
+  }
 
   investigationNotes.forEach(function (note) {
     const noteCopy = noteTemplate.content.cloneNode(true);
