@@ -32,7 +32,7 @@ if (searchInput) {
   });
 }
 // ---------- Favourite Cases ----------
-
+let favoriteCases = JSON.parse(localStorage.getItem("favoriteCases")) || [];
 function renderFavorites() {
   caseCards.forEach(function (card) {
     const caseTitle = card.querySelector("h3").textContent;
@@ -46,7 +46,11 @@ function renderFavorites() {
       ? "★ Remove from Favorites"
       : "☆ Add to Favorites";
 
-    favoriteButton.classList.toggle("is-favorite", isFavorite);
+    if (isFavorite) {
+      favoriteButton.classList.add("is-favorite");
+    } else {
+      favoriteButton.classList.remove("is-favorite");
+    }
 
     favoriteButton.setAttribute("aria-pressed", isFavorite);
   });
@@ -87,23 +91,23 @@ let investigationNotes =
 
 function renderNotes() {
   if (!notesList) return;
+  const noteTemplate = document.getElementById("note-template");
+  if (!noteTemplate) return;
 
   notesList.textContent = "";
 
   investigationNotes.forEach(function (note) {
-    const listItem = document.createElement("li");
-    const noteContent = document.createElement("p");
-    const deleteButton = document.createElement("button");
+    const noteCopy = noteTemplate.content.cloneNode(true);
+
+    const noteContent = noteCopy.querySelector(".note-content");
+    const deleteButton = noteCopy.querySelector("button");
 
     noteContent.textContent = note.caseName + ": " + note.text;
 
-    deleteButton.textContent = "Delete Note";
     deleteButton.dataset.noteId = note.id;
     deleteButton.dataset.action = "delete-note";
 
-    listItem.append(noteContent, deleteButton);
-
-    notesList.append(listItem);
+    notesList.append(noteCopy);
   });
 }
 if (noteForm) {
@@ -208,6 +212,18 @@ applyTheme();
 
 const theoryForm = document.getElementById("theory-form");
 const theoryMessage = document.getElementById("theory-message");
+const emailInput = document.getElementById("email");
+
+if (emailInput) {
+  emailInput.addEventListener("invalid", function (event) {
+    event.preventDefault();
+    theoryMessage.textContent = "Please enter a valid email address.";
+  });
+
+  emailInput.addEventListener("input", function () {
+    theoryMessage.textContent = "";
+  });
+}
 
 if (theoryForm) {
   theoryForm.addEventListener("submit", function (event) {
