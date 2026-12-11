@@ -42,6 +42,7 @@
 
       <section>
         <h2>Open Cases</h2>
+
         <div class="case-search">
           <label for="case-search">Search Investigation Files</label>
           <input
@@ -49,7 +50,38 @@
             id="case-search"
             placeholder="Search for a case..."
           />
-          <p id="search-message">Explore the open investigations.</p>
+          <p id="search-message">Explore the investigations.</p>
+
+          <div class="case-filters">
+            <div>
+              <label for="status-filter">Filter by Status</label>
+              <select id="status-filter">
+                <option value="all">All Cases</option>
+                <option value="open">Open Cases</option>
+                <option value="solved">Solved Cases</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="number-filter">Filter by Case Number</label>
+              <select id="number-filter">
+                <option value="all">All Numbers</option>
+                <option value="001">Case 001</option>
+                <option value="002">Case 002</option>
+                <option value="003">Case 003</option>
+                <option value="004">Case 004</option>
+                <option value="005">Case 005</option>
+                <option value="006">Case 006</option>
+                <option value="007">Case 007</option>
+                <option value="008">Case 008</option>
+                <option value="009">Case 009</option>
+              </select>
+            </div>
+
+            <button type="button" id="reset-filters" class="button">
+              Reset Filters
+            </button>
+          </div>
         </div>
 
         <div class="row g-4">
@@ -187,6 +219,9 @@
           <template id="note-template">
             <li>
               <p class="note-content"></p>
+
+              <button type="button" data-action="edit-note">Edit Note</button>
+
               <button type="button" data-action="delete-note">
                 Delete Note
               </button>
@@ -194,19 +229,24 @@
           </template>
         </section>
       </section>
+      <section id="favorites" class="favorites-section">
+        <h2>★ My Favorite Cases</h2>
+        <p>Your saved investigation files.</p>
 
+        <div id="favorites-list" class="row g-4"></div>
+      </section>
       <section>
         <h2>Solved Cases</h2>
 
         <div class="case-grid">
-          <article class="case-card">
+          <article class="case-card" data-case-card>
             <p class="case-number">CASE 004 · SOLVED</p>
             <h3>The Clockmaker’s Secret</h3>
             <p>A stopped clock revealed when the missing key was taken.</p>
             <p><strong>Closed:</strong> October 12</p>
           </article>
 
-          <article class="case-card">
+          <article class="case-card" data-case-card>
             <p class="case-number">CASE 005 · SOLVED</p>
             <h3>The Letter in the Attic</h3>
             <p>
@@ -216,7 +256,7 @@
             <p><strong>Closed:</strong> October 4</p>
           </article>
 
-          <article class="case-card">
+          <article class="case-card" data-case-card>
             <p class="case-number">CASE 006 · SOLVED</p>
             <h3>The Blue Lantern</h3>
             <p>A reflection in the harbor water exposed a clever trick.</p>
@@ -265,6 +305,22 @@
     <footer>
       <p>&copy; 2026 Shadow Records | Designed & Developed by Yara Barakat.</p>
     </footer>
+    <div id="delete-modal" class="modal-overlay" hidden>
+      <div class="modal-box">
+        <h2>Delete Investigation Note?</h2>
+
+        <p>
+          Are you sure you want to delete this note? This action cannot be
+          undone.
+        </p>
+
+        <div class="modal-buttons">
+          <button id="cancel-delete" type="button">Cancel</button>
+          <button id="confirm-delete" type="button">Delete</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" class="toast"></div>
     <script src="script.js"></script>
   </body>
 </html>

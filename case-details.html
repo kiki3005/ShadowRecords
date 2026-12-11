@@ -56,6 +56,42 @@
           <p><strong>Location:</strong> Bellweather Library</p>
         </article>
 
+        <div class="case-progress">
+          <h3>Investigation Progress</h3>
+
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="progress-count">0 of 5 tasks completed</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-tasks">
+            <label
+              ><input type="checkbox" value="suspects" /> Review all
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="evidence" /> Examine the
+              evidence</label
+            >
+            <label
+              ><input type="checkbox" value="comparison" /> Compare two
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="notes" /> Complete investigation
+              notes</label
+            >
+            <label
+              ><input type="checkbox" value="theory" /> Submit your
+              theory</label
+            >
+          </div>
+        </div>
+
         <h3>The Suspects</h3>
         <div class="suspect-list">
           <article class="suspect-card">
@@ -66,7 +102,20 @@
             />
             <h4>Clara Voss — The Archivist</h4>
             <p>She knew the display case’s old lock had a faulty hinge.</p>
+
+            <details class="suspect-story">
+              <summary>Read Clara's Story</summary>
+              <p>
+                Clara had worked at Bellweather Library for twelve years. She
+                knew every shelf, every hidden corner, and every weakness in the
+                old building. The rare manuscript was one of her favorite pieces
+                in the collection. She claimed she had spent the evening
+                organizing archive records, but her knowledge of the faulty
+                display lock raised questions.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -77,7 +126,21 @@
             <p>
               He had requested access to the manuscript earlier that evening.
             </p>
+
+            <details class="suspect-story">
+              <summary>Read Elias's Story</summary>
+              <p>
+                Elias Reed was a historian who had spent years studying rare
+                manuscripts and forgotten civilizations. He believed the Atlas
+                of Lost Places contained information that could change
+                historical records. Earlier that evening, he requested private
+                access to the manuscript, claiming he needed to verify an
+                important detail. His unusual interest made the detectives
+                wonder whether his research had gone too far.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -88,9 +151,45 @@
             <p>
               He was responsible for checking the library during the blackout.
             </p>
+
+            <details class="suspect-story">
+              <summary>Read Morgan's Story</summary>
+              <p>
+                Morgan had worked as the night guard at Bellweather Library for
+                several years. He knew the building's security system and was
+                responsible for checking every room during the blackout. He
+                insisted that he had followed the emergency procedures, but he
+                could not clearly explain why the manuscript's display case was
+                left unsecured.
+              </p>
+            </details>
           </article>
         </div>
+        <!-- Suspect Comparison -->
+        <div class="suspect-comparison">
+          <h3>Compare Suspects</h3>
+          <p>Select two suspects to compare their profiles.</p>
 
+          <div class="comparison-selectors">
+            <select class="suspect-one">
+              <option value="">Choose first suspect</option>
+              <option value="0">Clara Voss — The Archivist</option>
+              <option value="1">Dr. Elias Reed — The Historian</option>
+              <option value="2">Morgan Vale — The Night Guard</option>
+            </select>
+
+            <select class="suspect-two">
+              <option value="">Choose second suspect</option>
+              <option value="0">Clara Voss — The Archivist</option>
+              <option value="1">Dr. Elias Reed — The Historian</option>
+              <option value="2">Morgan Vale — The Night Guard</option>
+            </select>
+          </div>
+
+          <button type="button" class="compare-suspects">Compare</button>
+
+          <div class="comparison-result"></div>
+        </div>
         <h3>Evidence Log</h3>
         <div class="table-wrap">
           <table>
@@ -120,6 +219,35 @@
               </tr>
             </tbody>
           </table>
+        </div>
+
+        <div class="evidence-board">
+          <h3>Interactive Evidence Board</h3>
+          <p>Select a clue to investigate it further.</p>
+
+          <div class="evidence-cards">
+            <button type="button" class="evidence-card">
+              <span class="evidence-icon">👣</span>
+              <strong>Wet Footprint</strong>
+              <span>East Corridor</span>
+            </button>
+
+            <button type="button" class="evidence-card">
+              <span class="evidence-icon">🧵</span>
+              <strong>Blue Thread</strong>
+              <span>Display Case</span>
+            </button>
+
+            <button type="button" class="evidence-card">
+              <span class="evidence-icon">⚡</span>
+              <strong>Power Log</strong>
+              <span>Library Records</span>
+            </button>
+          </div>
+
+          <div id="evidence-details" class="evidence-details">
+            <p>Select an evidence card to reveal its details.</p>
+          </div>
         </div>
 
         <aside class="detective-notebook">
@@ -178,6 +306,42 @@
           <p><strong>Location:</strong> North Gallery</p>
         </article>
 
+        <div class="case-progress">
+          <h3>Investigation Progress</h3>
+
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="progress-count">0 of 5 tasks completed</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-tasks">
+            <label
+              ><input type="checkbox" value="suspects" /> Review all
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="evidence" /> Examine the
+              evidence</label
+            >
+            <label
+              ><input type="checkbox" value="comparison" /> Compare two
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="notes" /> Complete investigation
+              notes</label
+            >
+            <label
+              ><input type="checkbox" value="theory" /> Submit your
+              theory</label
+            >
+          </div>
+        </div>
+
         <h3>The Suspects</h3>
         <div class="suspect-list">
           <article class="suspect-card">
@@ -188,7 +352,20 @@
             />
             <h4>Elena Ward — The Curator</h4>
             <p>She has the keys to every gallery room.</p>
+
+            <details class="suspect-story">
+              <summary>Read Elena's Story</summary>
+              <p>
+                Elena had managed the North Gallery for eight years. She knew
+                every painting, every security camera, and every key in the
+                building. She claimed that she had locked the gallery before
+                leaving that evening. However, the security records showed that
+                her master key had been used after closing time. Elena insisted
+                that someone must have borrowed it without her knowledge.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -197,7 +374,22 @@
             />
             <h4>Jonas Bell — The Restorer</h4>
             <p>He worked near the portrait earlier that evening.</p>
+
+            <details class="suspect-story">
+              <summary>Read Jonas's Story</summary>
+              <p>
+                Jonas had been restoring paintings at the North Gallery for
+                several months. He was familiar with the delicate frames and the
+                hidden marks left by old restoration work. Earlier that evening,
+                he spent time near the portrait that later appeared to have
+                changed position. Jonas explained that he was inspecting a small
+                crack in its frame. However, the loose frame discovered in the
+                east corridor raised questions about what he had really been
+                doing there.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -206,9 +398,47 @@
             />
             <h4>Ruth Hale — The Night Guard</h4>
             <p>She was alone in the gallery after closing.</p>
+
+            <details class="suspect-story">
+              <summary>Read Ruth's Story</summary>
+              <p>
+                Ruth had worked the night shift at the gallery for nearly five
+                years. She knew the building's quiet corridors and was
+                responsible for checking every room after closing. On the night
+                of the incident, she was the only guard assigned to the North
+                Gallery. Ruth reported that everything was secure during her
+                final round, but the open window and the unexplained movement of
+                the portrait made detectives question whether she had noticed
+                more than she admitted.
+              </p>
+            </details>
           </article>
         </div>
+        <!-- Suspect Comparison -->
+        <div class="suspect-comparison">
+          <h3>Compare Suspects</h3>
+          <p>Select two suspects to compare their profiles.</p>
 
+          <div class="comparison-selectors">
+            <select class="suspect-one">
+              <option value="">Choose first suspect</option>
+              <option value="0">Elena Ward — The Curator</option>
+              <option value="1">Jonas Bell — The Restorer</option>
+              <option value="2">Ruth Hale — The Night Guard</option>
+            </select>
+
+            <select class="suspect-two">
+              <option value="">Choose second suspect</option>
+              <option value="0">Elena Ward — The Curator</option>
+              <option value="1">Jonas Bell — The Restorer</option>
+              <option value="2">Ruth Hale — The Night Guard</option>
+            </select>
+          </div>
+
+          <button type="button" class="compare-suspects">Compare</button>
+
+          <div class="comparison-result"></div>
+        </div>
         <h3>Evidence Log</h3>
         <div class="table-wrap">
           <table>
@@ -237,9 +467,30 @@
             </tbody>
           </table>
         </div>
+        <div class="evidence-board">
+          <h3>Interactive Evidence Board</h3>
+          <p>Select a clue to investigate it further.</p>
 
+          <div class="evidence-cards">
+            <button type="button" class="evidence-card">
+              🪟 <strong>Open Window</strong> — North Gallery
+            </button>
+
+            <button type="button" class="evidence-card">
+              🖼️ <strong>Loose Frame</strong> — East Corridor
+            </button>
+
+            <button type="button" class="evidence-card">
+              🎨 <strong>Paint Fleck</strong> — Portrait Frame
+            </button>
+          </div>
+
+          <div class="evidence-details" id="painting-evidence-details">
+            <p>Select an evidence card to reveal its details.</p>
+          </div>
+        </div>
         <aside class="detective-notebook">
-          <p class="notebook-label">Detective’s Notebook · Case 001</p>
+          <p class="notebook-label">Detective’s Notebook · Case 002</p>
           <h3>Field Note</h3>
           <p>
             The storm may have hidden the sound of someone entering the library.
@@ -292,6 +543,42 @@
           <p><strong>Location:</strong> Bellweather Concert Hall</p>
         </article>
 
+        <div class="case-progress">
+          <h3>Investigation Progress</h3>
+
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="progress-count">0 of 5 tasks completed</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-tasks">
+            <label
+              ><input type="checkbox" value="suspects" /> Review all
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="evidence" /> Examine the
+              evidence</label
+            >
+            <label
+              ><input type="checkbox" value="comparison" /> Compare two
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="notes" /> Complete investigation
+              notes</label
+            >
+            <label
+              ><input type="checkbox" value="theory" /> Submit your
+              theory</label
+            >
+          </div>
+        </div>
+
         <h3>The Suspects</h3>
         <div class="suspect-list">
           <article class="suspect-card">
@@ -302,7 +589,21 @@
             />
             <h4>Marco Bell — The Violinist</h4>
             <p>He was the last performer to handle the instrument.</p>
+
+            <details class="suspect-story">
+              <summary>Read Marco's Story</summary>
+              <p>
+                Marco Bell had been the concert hall's leading violinist for
+                several years. The missing violin was his favorite instrument,
+                and he had performed with it many times. On the evening of the
+                concert, Marco was the last person seen holding the violin
+                before it disappeared. He claimed he had returned it safely to
+                its case, but the empty case found backstage raised questions
+                about his account.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -311,6 +612,19 @@
             />
             <h4>Sylvie Cross — The Stage Manager</h4>
             <p>She could move freely between the stage and backstage rooms.</p>
+
+            <details class="suspect-story">
+              <summary>Read Sylvie's Story</summary>
+              <p>
+                Sylvie Cross had managed backstage operations at Bellweather
+                Concert Hall for several years. She was responsible for
+                coordinating performers, equipment, and movement between the
+                stage and backstage rooms. On the night of the disappearance,
+                she had access to nearly every area connected to the
+                performance. The missing delivery cart record raised questions
+                about whether she had moved something without documenting it.
+              </p>
+            </details>
           </article>
           <article class="suspect-card">
             <img
@@ -320,9 +634,46 @@
             />
             <h4>Peter Shaw — The Technician</h4>
             <p>He was checking equipment near the side entrance.</p>
+
+            <details class="suspect-story">
+              <summary>Read Peter's Story</summary>
+              <p>
+                Peter Shaw was the concert hall's equipment technician. He spent
+                most of the evening checking cables, lights, and sound equipment
+                near the side entrance. His work gave him a reason to move
+                around backstage without attracting attention. Peter insisted
+                that he had been busy fixing a technical issue when the violin
+                disappeared. However, the footprints leading toward the loading
+                door made detectives curious about his movements that evening.
+              </p>
+            </details>
           </article>
         </div>
 
+        <div class="suspect-comparison">
+          <h3>Compare Suspects</h3>
+          <p>Select two suspects to compare their profiles.</p>
+
+          <div class="comparison-selectors">
+            <select class="suspect-one">
+              <option value="">Choose first suspect</option>
+              <option value="0">Marco Bell — The Violinist</option>
+              <option value="1">Sylvie Cross — The Stage Manager</option>
+              <option value="2">Peter Shaw — The Technician</option>
+            </select>
+
+            <select class="suspect-two">
+              <option value="">Choose second suspect</option>
+              <option value="0">Marco Bell — The Violinist</option>
+              <option value="1">Sylvie Cross — The Stage Manager</option>
+              <option value="2">Peter Shaw — The Technician</option>
+            </select>
+          </div>
+
+          <button type="button" class="compare-suspects">Compare</button>
+
+          <div class="comparison-result"></div>
+        </div>
         <h3>Evidence Log</h3>
         <div class="table-wrap">
           <table>
@@ -353,7 +704,7 @@
         </div>
 
         <aside class="detective-notebook">
-          <p class="notebook-label">Detective’s Notebook · Case 001</p>
+          <p class="notebook-label">Detective’s Notebook · Case 003</p>
           <h3>Field Note</h3>
           <p>
             The storm may have hidden the sound of someone entering the library.
@@ -368,7 +719,28 @@
             </p>
           </details>
         </aside>
+        <div class="evidence-board">
+          <h3>Interactive Evidence Board</h3>
+          <p>Select a clue to investigate it further.</p>
 
+          <div class="evidence-cards">
+            <button type="button" class="evidence-card">
+              👣 <strong>Footprints</strong> — Side Entrance
+            </button>
+
+            <button type="button" class="evidence-card">
+              🎻 <strong>Empty Case</strong> — Backstage
+            </button>
+
+            <button type="button" class="evidence-card">
+              🛒 <strong>Delivery Cart</strong> — Missing Log Entry
+            </button>
+          </div>
+
+          <div class="evidence-details" id="violin-evidence-details">
+            <p>Select an evidence card to reveal its details.</p>
+          </div>
+        </div>
         <aside class="detective-note">
           <h3>Detective’s Note</h3>
           <p>
@@ -407,6 +779,42 @@
           <p><strong>Location:</strong> North Point Lighthouse</p>
         </article>
 
+        <div class="case-progress">
+          <h3>Investigation Progress</h3>
+
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="progress-count">0 of 5 tasks completed</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-tasks">
+            <label
+              ><input type="checkbox" value="suspects" /> Review all
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="evidence" /> Examine the
+              evidence</label
+            >
+            <label
+              ><input type="checkbox" value="comparison" /> Compare two
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="notes" /> Complete investigation
+              notes</label
+            >
+            <label
+              ><input type="checkbox" value="theory" /> Submit your
+              theory</label
+            >
+          </div>
+        </div>
+
         <h3>The Suspects</h3>
         <div class="suspect-list">
           <article class="suspect-card">
@@ -417,7 +825,21 @@
             />
             <h4>Harold Pike — The Harbor Keeper</h4>
             <p>He knows how to operate the lighthouse signal equipment.</p>
+
+            <details class="suspect-story">
+              <summary>Read Harold's Story</summary>
+              <p>
+                Harold Pike had looked after the lighthouse for many years and
+                knew its signal equipment better than anyone. He insisted that
+                the light had been working normally throughout the night.
+                However, a missing piece of glass from the signal lamp suggested
+                that someone had interfered with it. Harold claimed he had
+                noticed nothing unusual, but detectives wondered how he could
+                have missed such damage.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -426,7 +848,21 @@
             />
             <h4>Nora Finch — The Fisher</h4>
             <p>Her boat was seen near North Point after midnight.</p>
+
+            <details class="suspect-story">
+              <summary>Read Nora's Story</summary>
+              <p>
+                Nora Finch had been fishing near North Point on the night of the
+                incident. She admitted that her boat was close to the lighthouse
+                after midnight, but said she was only checking her fishing nets.
+                The unusual signal recorded on the radio log caught her
+                attention, though she claimed she did not know what it meant.
+                Detectives questioned why she had remained so close to the
+                lighthouse so late at night.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -435,9 +871,46 @@
             />
             <h4>Cal Reed — The Photographer</h4>
             <p>He had been taking pictures near the coastal path.</p>
+
+            <details class="suspect-story">
+              <summary>Read Cal's Story</summary>
+              <p>
+                Cal Reed had spent the evening photographing the coastline and
+                the lighthouse from different angles. He said he was looking for
+                the perfect shot and had walked along the coastal path several
+                times. A broken camera lens found near the lighthouse steps
+                raised questions about whether he had been closer to the signal
+                equipment than he admitted. Cal insisted it was simply an
+                accident.
+              </p>
+            </details>
           </article>
         </div>
+        <!-- Suspect Comparison -->
+        <div class="suspect-comparison">
+          <h3>Compare Suspects</h3>
+          <p>Select two suspects to compare their profiles.</p>
 
+          <div class="comparison-selectors">
+            <select class="suspect-one">
+              <option value="">Choose first suspect</option>
+              <option value="0">Harold Pike — The Harbor Keeper</option>
+              <option value="1">Nora Finch — The Fisher</option>
+              <option value="2">Cal Reed — The Photographer</option>
+            </select>
+
+            <select class="suspect-two">
+              <option value="">Choose second suspect</option>
+              <option value="0">Harold Pike — The Harbor Keeper</option>
+              <option value="1">Nora Finch — The Fisher</option>
+              <option value="2">Cal Reed — The Photographer</option>
+            </select>
+          </div>
+
+          <button type="button" class="compare-suspects">Compare</button>
+
+          <div class="comparison-result"></div>
+        </div>
         <h3>Evidence Log</h3>
         <div class="table-wrap">
           <table>
@@ -468,9 +941,30 @@
             </tbody>
           </table>
         </div>
+        <div class="evidence-board">
+          <h3>Interactive Evidence Board</h3>
+          <p>Select a clue to investigate it further.</p>
 
+          <div class="evidence-cards">
+            <button type="button" class="evidence-card">
+              👣 <strong>Footprint</strong> — Coastal Path
+            </button>
+
+            <button type="button" class="evidence-card">
+              🔍 <strong>Broken Lens</strong> — Lighthouse Steps
+            </button>
+
+            <button type="button" class="evidence-card">
+              📻 <strong>Radio Note</strong> — Midnight Signal
+            </button>
+          </div>
+
+          <div class="evidence-details" id="lighthouse-evidence-details">
+            <p>Select an evidence card to reveal its details.</p>
+          </div>
+        </div>
         <aside class="detective-notebook">
-          <p class="notebook-label">Detective’s Notebook · Case 001</p>
+          <p class="notebook-label">Detective’s Notebook · Case 007</p>
           <h3>Field Note</h3>
           <p>
             The storm may have hidden the sound of someone entering the library.
@@ -521,6 +1015,42 @@
           <p><strong>Location:</strong> Bellweather Museum</p>
         </article>
 
+        <div class="case-progress">
+          <h3>Investigation Progress</h3>
+
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="progress-count">0 of 5 tasks completed</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-tasks">
+            <label
+              ><input type="checkbox" value="suspects" /> Review all
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="evidence" /> Examine the
+              evidence</label
+            >
+            <label
+              ><input type="checkbox" value="comparison" /> Compare two
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="notes" /> Complete investigation
+              notes</label
+            >
+            <label
+              ><input type="checkbox" value="theory" /> Submit your
+              theory</label
+            >
+          </div>
+        </div>
+
         <h3>The Suspects</h3>
         <div class="suspect-list">
           <article class="suspect-card">
@@ -531,7 +1061,21 @@
             />
             <h4>Vivian Stone — The Curator</h4>
             <p>She can open the diamond display case.</p>
+
+            <details class="suspect-story">
+              <summary>Read Vivian's Story</summary>
+              <p>
+                Vivian Stone had been responsible for the museum's diamond
+                collection for years. She knew the display case's locking
+                mechanism and had the authority to access it whenever necessary.
+                Vivian explained that she had checked the diamond earlier that
+                evening and found everything in order. However, the fact that
+                the lock showed no signs of damage made detectives question how
+                the diamond had been removed.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -540,7 +1084,20 @@
             />
             <h4>Leon Park — The Security Guard</h4>
             <p>He carries the keys to the security office.</p>
+
+            <details class="suspect-story">
+              <summary>Read Leon's Story</summary>
+              <p>
+                Leon Park was responsible for keeping the museum secure during
+                visiting hours and after closing. His duties gave him access to
+                the security office, where spare keys were stored. Leon insisted
+                that he had followed the usual security procedures that evening.
+                But when detectives discovered that a spare key was missing,
+                they began questioning whether he knew more than he was saying.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -549,9 +1106,46 @@
             />
             <h4>Arthur Wynn — The Collector</h4>
             <p>He studied the diamond closely during his visit.</p>
+
+            <details class="suspect-story">
+              <summary>Read Arthur's Story</summary>
+              <p>
+                Arthur Wynn was a well-known collector who had visited the
+                museum earlier that day. He spent an unusually long time
+                examining the diamond display, asking questions about its
+                history and security. Arthur claimed he was simply interested in
+                the collection. However, security records showed that one
+                visitor had passed through the gallery twice, making detectives
+                curious about his movements.
+              </p>
+            </details>
           </article>
         </div>
+        <!-- Suspect Comparison -->
+        <div class="suspect-comparison">
+          <h3>Compare Suspects</h3>
+          <p>Select two suspects to compare their profiles.</p>
 
+          <div class="comparison-selectors">
+            <select class="suspect-one">
+              <option value="">Choose first suspect</option>
+              <option value="0">Vivian Stone — The Curator</option>
+              <option value="1">Leon Park — The Security Guard</option>
+              <option value="2">Arthur Wynn — The Collector</option>
+            </select>
+
+            <select class="suspect-two">
+              <option value="">Choose second suspect</option>
+              <option value="0">Vivian Stone — The Curator</option>
+              <option value="1">Leon Park — The Security Guard</option>
+              <option value="2">Arthur Wynn — The Collector</option>
+            </select>
+          </div>
+
+          <button type="button" class="compare-suspects">Compare</button>
+
+          <div class="comparison-result"></div>
+        </div>
         <h3>Evidence Log</h3>
         <div class="table-wrap">
           <table>
@@ -580,9 +1174,30 @@
             </tbody>
           </table>
         </div>
+        <div class="evidence-board">
+          <h3>Interactive Evidence Board</h3>
+          <p>Select a clue to investigate it further.</p>
 
+          <div class="evidence-cards">
+            <button type="button" class="evidence-card">
+              💎 <strong>Display Case</strong> — Gem Gallery
+            </button>
+
+            <button type="button" class="evidence-card">
+              🔑 <strong>Missing Key</strong> — Security Office
+            </button>
+
+            <button type="button" class="evidence-card">
+              👤 <strong>Visitor Route</strong> — Gallery
+            </button>
+          </div>
+
+          <div class="evidence-details" id="museum-evidence-details">
+            <p>Select an evidence card to reveal its details.</p>
+          </div>
+        </div>
         <aside class="detective-notebook">
-          <p class="notebook-label">Detective’s Notebook · Case 001</p>
+          <p class="notebook-label">Detective’s Notebook · Case 008</p>
           <h3>Field Note</h3>
           <p>
             The storm may have hidden the sound of someone entering the library.
@@ -636,6 +1251,42 @@
           <p><strong>Location:</strong> Blackpine Forest</p>
         </article>
 
+        <div class="case-progress">
+          <h3>Investigation Progress</h3>
+
+          <div class="progress-info">
+            <span class="progress-text">0%</span>
+            <span class="progress-count">0 of 5 tasks completed</span>
+          </div>
+
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+
+          <div class="progress-tasks">
+            <label
+              ><input type="checkbox" value="suspects" /> Review all
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="evidence" /> Examine the
+              evidence</label
+            >
+            <label
+              ><input type="checkbox" value="comparison" /> Compare two
+              suspects</label
+            >
+            <label
+              ><input type="checkbox" value="notes" /> Complete investigation
+              notes</label
+            >
+            <label
+              ><input type="checkbox" value="theory" /> Submit your
+              theory</label
+            >
+          </div>
+        </div>
+
         <h3>The Suspects</h3>
         <div class="suspect-list">
           <article class="suspect-card">
@@ -646,7 +1297,21 @@
             />
             <h4>June Moss — The Cabin Owner</h4>
             <p>She knows every path around the cabin.</p>
+
+            <details class="suspect-story">
+              <summary>Read June's Story</summary>
+              <p>
+                June Moss had lived in the cabin for several years and knew the
+                surrounding forest better than most people. She explained that
+                she had stayed inside during the night and had not noticed
+                anyone nearby. However, the footprints leading away from the
+                cabin suggested that someone had taken a familiar path toward
+                the river. Detectives wondered whether June had left out an
+                important detail about that night.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -655,7 +1320,20 @@
             />
             <h4>Ranger Cole — The Park Ranger</h4>
             <p>He carries a map of the forest trails.</p>
+
+            <details class="suspect-story">
+              <summary>Read Ranger Cole's Story</summary>
+              <p>
+                Ranger Cole was responsible for monitoring the forest trails and
+                making sure visitors followed park regulations. He was the first
+                to report the unusual footprints near the cabin. Cole said he
+                had arrived after receiving a report of suspicious activity, but
+                the campfire was still warm when he reached the area. Detectives
+                questioned whether he had arrived earlier than he claimed.
+              </p>
+            </details>
           </article>
+
           <article class="suspect-card">
             <img
               class="suspect-photo"
@@ -664,6 +1342,18 @@
             />
             <h4>Sam Alder — The Camper</h4>
             <p>He was seen near the river bridge that night.</p>
+
+            <details class="suspect-story">
+              <summary>Read Sam's Story</summary>
+              <p>
+                Sam Alder had been camping near the river and claimed he spent
+                most of the evening by his tent. He admitted walking close to
+                the bridge but said he had only gone there to enjoy the view. A
+                piece of blue fabric caught on the bridge railing caught the
+                detectives' attention. When questioned, Sam seemed surprised and
+                insisted he knew nothing about it.
+              </p>
+            </details>
           </article>
         </div>
 
@@ -695,9 +1385,30 @@
             </tbody>
           </table>
         </div>
+        <div class="evidence-board">
+          <h3>Interactive Evidence Board</h3>
+          <p>Select a clue to investigate it further.</p>
 
+          <div class="evidence-cards">
+            <button type="button" class="evidence-card">
+              👣 <strong>Footprints</strong> — Cabin Path
+            </button>
+
+            <button type="button" class="evidence-card">
+              🧵 <strong>Blue Fabric</strong> — River Bridge
+            </button>
+
+            <button type="button" class="evidence-card">
+              🔥 <strong>Campfire</strong> — Forest
+            </button>
+          </div>
+
+          <div class="evidence-details" id="forest-evidence-details">
+            <p>Select an evidence card to reveal its details.</p>
+          </div>
+        </div>
         <aside class="detective-notebook">
-          <p class="notebook-label">Detective’s Notebook · Case 001</p>
+          <p class="notebook-label">Detective’s Notebook · Case 009</p>
           <h3>Field Note</h3>
           <p>
             The storm may have hidden the sound of someone entering the library.

@@ -227,6 +227,94 @@ th {
   color: var(--purple-light);
 }
 
+/* ---------- Suspect Comparison ---------- */
+
+.suspect-comparison {
+  margin: 30px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
+.suspect-comparison h3 {
+  margin-top: 0;
+  color: var(--purple-light);
+}
+
+.comparison-selectors {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.suspect-comparison select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background-color: #171615;
+  color: var(--ink);
+  font: inherit;
+}
+
+.suspect-comparison .compare-suspects {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 5px;
+  background-color: #3b2450;
+  color: white;
+  cursor: pointer;
+  font: inherit;
+}
+
+.suspect-comparison .compare-suspects:hover {
+  opacity: 0.85;
+}
+
+.comparison-result {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.comparison-table {
+  min-width: 600px;
+}
+
+/* ---------- Suspect Comparison - Light Mode ---------- */
+
+body.light-mode .suspect-comparison {
+  background-color: #fcf8fa;
+  border-color: #e5cddd;
+  color: #302638;
+}
+
+body.light-mode .suspect-comparison h3 {
+  color: #5b3475;
+}
+
+body.light-mode .suspect-comparison p {
+  color: #51445a;
+}
+
+body.light-mode .suspect-comparison select {
+  background-color: white;
+  color: #302638;
+  border-color: #d8c5d8;
+}
+
+body.light-mode .comparison-table td {
+  background-color: #fff;
+  color: #302638;
+  border-color: #e5d9e5;
+}
+
+body.light-mode .comparison-table th {
+  background-color: #eadcf2;
+  color: #4b2863;
+}
+
 audio {
   width: min(100%, 500px);
   margin-top: 10px;
@@ -644,4 +732,580 @@ body.light-mode .hero h2,
 body.light-mode .hero p,
 body.light-mode .hero .eyebrow {
     color: #f5f0e8;
+}
+/* Delete Confirmation Modal */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 15, 25, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal-box {
+  background: #f5efff;
+  color: #241832;
+  width: 100%;
+  max-width: 450px;
+  padding: 30px;
+  border: 2px solid #b98be8;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+.modal-box h2 {
+  color: #7025a0;
+  margin-bottom: 15px;
+}
+
+.modal-box p {
+  margin-bottom: 25px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.modal-buttons button {
+  padding: 12px 22px;
+  border: 1px solid #7025a0;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #d8b8f5;
+  color: #241832;
+}
+
+#confirm-delete {
+  background: #7025a0;
+  color: white;
+}
+
+.modal-buttons button:hover {
+  opacity: 0.85;
+}
+/* Toast Notifications */
+
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #f5efff;
+  color: #241832;
+  border: 2px solid #b98be8;
+  border-radius: 10px;
+  padding: 15px 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 2000;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: 0.3s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+/* ---------- Suspect Stories ---------- */
+
+.suspect-story {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.suspect-story summary {
+  color: var(--purple-light);
+  font-weight: bold;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.suspect-story summary:hover {
+  color: #ffffff;
+}
+
+.suspect-story p {
+  grid-column: 1 / -1;
+  margin: 12px 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+/* ---------- Advanced Case Filters ---------- */
+
+.case-search {
+  margin-bottom: 32px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background-color: var(--panel);
+  border-radius: 8px;
+}
+
+.case-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+  margin-top: 20px;
+}
+
+.case-filters > div {
+  min-width: 0;
+}
+
+#reset-filters {
+  margin-top: 0;
+  align-self: end;
+}
+
+/* Space between case cards and notebook */
+
+.investigation-notes {
+  margin-top: 48px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 700px) {
+  .case-filters {
+    grid-template-columns: 1fr;
+  }
+}
+/* ---------- Case Filters - Light Mode ---------- */
+
+body.light-mode .case-search {
+  background-color: #ffffff;
+  color: #241832;
+  border-color: #d8c5eb;
+}
+
+body.light-mode .case-search label {
+  color: #7135a5;
+  font-weight: bold;
+}
+
+body.light-mode #search-message {
+  color: #766b7d;
+}
+
+body.light-mode .case-filters select {
+  background-color: #ffffff;
+  color: #241832;
+  border-color: #c9b3df;
+}
+
+body.light-mode #reset-filters {
+  background-color: #611f94;
+  color: #ffffff;
+  border-color: #611f94;
+}
+
+body.light-mode #reset-filters:hover {
+  background-color: #7135a5;
+  color: #ffffff;
+}
+/* Interactive Evidence Board */
+.evidence-board {
+  margin: 30px 0;
+  padding: 25px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid #d8c4ed;
+  border-radius: 12px;
+}
+
+.evidence-board h3 {
+  color: #6b2ca3;
+  margin-bottom: 10px;
+}
+
+.evidence-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.evidence-card {
+  padding: 12px 18px;
+  border: 1px solid #b99bd5;
+  border-radius: 8px;
+  background: #f3eafa;
+  color: #38204f;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s ease;
+}
+
+.evidence-card:hover {
+  background: #6b2ca3;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.evidence-details {
+  margin-top: 20px;
+  padding: 20px;
+  border-left: 4px solid #6b2ca3;
+  background: #f3eafa;
+  border-radius: 8px;
+  color: #38204f;
+  line-height: 1.7;
+}
+/* Evidence Board - Dark Mode */
+body:not(.light-mode) .evidence-board {
+  background-color: #211a29;
+  color: #eee5f7;
+  border: 1px solid #59416e;
+}
+
+body:not(.light-mode) .evidence-board h3 {
+  color: #d5b5f5;
+}
+
+body:not(.light-mode) .evidence-board p {
+  color: #eee5f7;
+}
+
+body:not(.light-mode) .evidence-card {
+  background-color: #352642;
+  color: #eee5f7;
+  border: 1px solid #795a96;
+}
+
+body:not(.light-mode) .evidence-card:hover {
+  background-color: #6b2ca3;
+  color: #ffffff;
+}
+
+body:not(.light-mode) .evidence-details {
+  background-color: #352642;
+  color: #eee5f7;
+  border-left: 4px solid #b98be8;
+}
+
+body:not(.light-mode) .evidence-details h3 {
+  color: #d5b5f5;
+}
+
+body:not(.light-mode) .evidence-details p {
+  color: #eee5f7;
+}
+.comparison-table {
+  width: 100%;
+  min-width: 600px;
+  table-layout: fixed;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  width: 25%;
+}
+
+.comparison-table th:not(:first-child),
+.comparison-table td:not(:first-child) {
+  width: 37.5%;
+  overflow-wrap: break-word;
+}
+
+/* ---------- Case Progress Tracker ---------- */
+
+.case-progress {
+  margin: 25px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--panel);
+}
+
+.case-progress h3 {
+  color: var(--purple-light);
+  margin-top: 0;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+}
+
+.progress-text {
+  font-weight: bold;
+  color: var(--purple-light);
+}
+
+.progress-count {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background-color: var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background-color: var(--purple);
+  border-radius: 20px;
+  transition: width 0.4s ease;
+}
+
+.progress-tasks {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.progress-tasks label {
+  margin: 0;
+  color: var(--ink);
+}
+body.light-mode .case-progress {
+  background-color: #fff7fb;
+  border-color: #e5cddd;
+}
+
+body.light-mode .case-progress h3,
+body.light-mode .progress-text {
+  color: #5b3475;
+}
+
+body.light-mode .progress-count,
+body.light-mode .progress-tasks label {
+  color: #302638;
+}
+
+body.light-mode .progress-bar {
+  background-color: #eadcf2;
+}
+
+body.light-mode .progress-fill {
+  background-color: #8b5caf;
+}
+
+/* ---------- Detective Dashboard ---------- */
+
+.detective-dashboard {
+  margin: 35px 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--panel);
+}
+
+.detective-dashboard > h2 {
+  margin-top: 8px;
+}
+
+.detective-dashboard > p {
+  color: var(--muted);
+}
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 28px 0;
+}
+
+.dashboard-card {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--background);
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple-light);
+}
+
+.dashboard-card h3 {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.dashboard-card p {
+  margin: 0;
+  color: var(--purple-light);
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.dashboard-overall,
+.dashboard-cases {
+  margin-top: 28px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--background);
+}
+
+.dashboard-overall h3,
+.dashboard-cases h3 {
+  margin-top: 0;
+  color: var(--purple-light);
+}
+
+.dashboard-overall .progress-bar {
+  height: 12px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--line);
+}
+
+.dashboard-overall .progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 20px;
+  background-color: var(--purple-light);
+  transition: width 0.4s ease;
+}
+
+.dashboard-overall .progress-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+}
+
+.dashboard-overall #overall-percentage {
+  color: var(--purple-light);
+  font-weight: bold;
+}
+
+.dashboard-case-item {
+  margin: 16px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background-color: var(--panel);
+}
+
+.dashboard-case-item h4 {
+  margin: 0 0 8px;
+  color: var(--purple-light);
+}
+
+.dashboard-case-item .progress-bar {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--line);
+}
+
+.dashboard-case-item .progress-fill {
+  height: 100%;
+  border-radius: 20px;
+  background-color: var(--purple-light);
+}
+
+/* Dashboard responsive layout */
+
+@media (max-width: 800px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .detective-dashboard {
+    padding: 16px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-overall,
+  .dashboard-cases {
+    padding: 16px;
+  }
+
+  .dashboard-overall .progress-info {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+/* ---------- Detective Dashboard - Light Mode ---------- */
+
+body.light-mode .detective-dashboard {
+  background-color: #fff7fb;
+  border-color: #e5cddd;
+  color: #302638;
+}
+
+body.light-mode .detective-dashboard > p {
+  color: #51445a;
+}
+
+body.light-mode .dashboard-card,
+body.light-mode .dashboard-overall,
+body.light-mode .dashboard-cases {
+  background-color: #ffffff;
+  border-color: #e5d9e5;
+}
+
+body.light-mode .dashboard-card h3 {
+  color: #65536d;
+}
+
+body.light-mode .dashboard-card p {
+  color: #70428d;
+}
+
+body.light-mode .dashboard-overall h3,
+body.light-mode .dashboard-cases h3,
+body.light-mode .dashboard-case-item h4 {
+  color: #5b3475;
+}
+
+body.light-mode .dashboard-overall .progress-info {
+  color: #51445a;
+}
+
+body.light-mode .dashboard-overall #overall-percentage {
+  color: #70428d;
+}
+
+body.light-mode .dashboard-overall .progress-bar,
+body.light-mode .dashboard-case-item .progress-bar {
+  background-color: #eadcf2;
+}
+
+body.light-mode .dashboard-overall .progress-fill,
+body.light-mode .dashboard-case-item .progress-fill {
+  background-color: #8b5caf;
+}
+
+body.light-mode .dashboard-case-item {
+  background-color: #fff7fb;
+  border-color: #e5d9e5;
 }
